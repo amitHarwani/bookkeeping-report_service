@@ -506,9 +506,9 @@ const addRowToWorksheet = (
         }
     });
     /* Add Row, auto size columns and then commit the row */
-    worksheet.addRow(row);
+    const addedRow = worksheet.addRow(row);
     autosizeAllColumns(worksheet, row);
-    worksheet.getRow(worksheet.rowCount).commit();
+    addedRow.commit();
 };
 export const getDayEndDetailedReport = asyncHandler(
     async (req: Request, res: Response, next: NextFunction) => {
